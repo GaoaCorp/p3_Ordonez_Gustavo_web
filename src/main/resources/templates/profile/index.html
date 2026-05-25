@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Mi perfil', ~{::section})}">
+<body>
+<section>
+
+    <h1 class="h3 fw-bold mb-3"><i class="bi bi-person-circle me-2"></i>Mi perfil</h1>
+
+    <div class="row g-3">
+        <!-- Datos personales -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-3">
+                        <i class="bi bi-pencil-square me-1"></i> Datos personales
+                    </h5>
+
+                    <form th:action="@{/profile}" th:object="${profileRequest}" method="post">
+
+                        <div th:if="${#fields.hasGlobalErrors('profileRequest.*')}" class="alert alert-danger">
+                            <ul class="mb-0">
+                                <li th:each="err : ${#fields.globalErrors('profileRequest.*')}" th:text="${err}"></li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombre</label>
+                            <input type="text" th:field="*{firstName}" class="form-control" required>
+                            <small class="text-danger" th:errors="*{firstName}"></small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Apellido</label>
+                            <input type="text" th:field="*{lastName}" class="form-control" required>
+                            <small class="text-danger" th:errors="*{lastName}"></small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" th:field="*{email}" class="form-control" required>
+                            <small class="text-danger" th:errors="*{email}"></small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-1"></i> Guardar perfil
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cambio de contraseña -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-3">
+                        <i class="bi bi-key-fill me-1"></i> Cambiar contraseña
+                    </h5>
+
+                    <form th:action="@{/profile/password}" th:object="${passwordRequest}" method="post">
+
+                        <div th:if="${#fields.hasGlobalErrors('passwordRequest.*')}" class="alert alert-danger">
+                            <ul class="mb-0">
+                                <li th:each="err : ${#fields.globalErrors('passwordRequest.*')}" th:text="${err}"></li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Contraseña actual</label>
+                            <input type="password" th:field="*{currentPassword}" class="form-control" required>
+                            <small class="text-danger" th:errors="*{currentPassword}"></small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nueva contraseña</label>
+                            <input type="password" th:field="*{newPassword}" class="form-control" required>
+                            <small class="text-danger" th:errors="*{newPassword}"></small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Confirmar nueva contraseña</label>
+                            <input type="password" th:field="*{confirmNewPassword}" class="form-control" required>
+                            <small class="text-danger" th:errors="*{confirmNewPassword}"></small>
+                        </div>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-shield-check me-1"></i> Cambiar contraseña
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

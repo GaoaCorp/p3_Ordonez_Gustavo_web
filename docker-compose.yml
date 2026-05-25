@@ -1,0 +1,66 @@
+# =====================================================================
+# MicroInternships — Docker Compose
+# Orquesta dos contenedores: la app Spring Boot + PostgreSQL.
+#
+# Uso:
+#   docker compose up -d --build      → levanta el stack
+#   docker compose ps                 → estado de los servicios
+#   docker compose logs -f app        → ver logs en vivo
+#   docker compose down               → detener (mantiene volumen)
+#   docker compose down -v            → detener y borrar la BD
+# =====================================================================
+version: "3.9"
+
+services:
+
+  # ─────────── Aplicación Spring Boot ───────────
+  app:
+    build: .
+    image: microinternships:local
+    container_name: microinternships-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - PGHOST=db
+      - PGPORT=5432
+      - PGDATABASE=microinternships
+      - PGUSER=micro
+      - PGPASSWORD=micro123
+      - APP_MAIL_ENABLED=false
+      - APP_SECURITY_REMEMBER_ME_KEY=local-compose-key-CHANGE-ME
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - micro-net
+    restart: unless-stopped
+
+  # ─────────── Base de datos PostgreSQL ───────────
+  db:
+    image: postgres:16-alpine
+    container_name: microinternships-db
+    environment:
+      - POSTGRES_DB=microinternships
+      - POSTGRES_USER=micro
+      - POSTGRES_PASSWORD=micro123
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U micro -d microinternships"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      - micro-net
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+
+networks:
+  micro-net:
+    driver: bridge

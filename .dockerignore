@@ -1,0 +1,35 @@
+# Build artifacts
+target/
+*.jar
+*.war
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.eclipse/
+*.project
+*.classpath
+*.settings/
+
+# VCS
+.git/
+.gitignore
+.gitattributes
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven wrapper (no necesario dentro del contenedor)
+.mvn/
+
+# Documentación y archivos sueltos
+*.md
+!README.md
+docker-compose.yml
+Dockerfile
+
+# Logs
+*.log
+logs/

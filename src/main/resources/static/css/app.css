@@ -1,0 +1,174 @@
+/* ============================================================
+   MicroInternships — Estilos personalizados
+   Encima de Bootstrap 5.3
+   ============================================================ */
+
+:root {
+    --primary-color: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --accent: #f59e0b;
+    --bg-page: #f5f7fb;
+    --text-muted-soft: #6b7280;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: #1f2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main.main-content {
+    flex: 1;
+}
+
+/* ────────── Navbar ────────── */
+.navbar {
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    transition: color 0.15s;
+}
+
+.navbar .nav-link:hover {
+    color: var(--accent) !important;
+}
+
+/* ────────── Auth (login / register / forgot) ────────── */
+.auth-body {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    font-family: var(--font-sans);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+.auth-logo {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--accent), #f97316);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.auth-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.auth-subtitle {
+    color: var(--text-muted-soft);
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+.auth-demo-credentials {
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+}
+
+.auth-demo-credentials code {
+    color: #4b5563;
+    background: transparent;
+    padding: 2px 0;
+}
+
+/* ────────── Tarjetas ────────── */
+.card {
+    border-radius: 12px;
+}
+
+.card-title {
+    color: #111827;
+}
+
+/* ────────── Tablas ────────── */
+.table thead.table-light th {
+    color: #6b7280;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* ────────── Badges ────────── */
+.badge.bg-secondary {
+    background-color: #6b7280 !important;
+}
+
+/* ────────── Notificaciones ────────── */
+.list-group-item.unread {
+    border-left: 4px solid var(--accent);
+}
+
+/* ────────── Botones ────────── */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* ────────── Forms ────────── */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.15);
+}
+
+.form-label {
+    color: #374151;
+    font-size: 0.9rem;
+}
+
+/* ────────── Footer ────────── */
+.footer {
+    border-top-width: 3px !important;
+}

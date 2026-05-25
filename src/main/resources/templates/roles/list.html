@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Roles', ~{::section})}">
+<body>
+<section>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h3 mb-1 fw-bold"><i class="bi bi-shield-lock-fill me-2"></i>Roles</h1>
+            <p class="text-muted mb-0">Roles del sistema y permisos asignados</p>
+        </div>
+        <a th:href="@{/roles/new}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Nuevo rol
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/roles}" method="get" class="mb-3">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="text" name="q" th:value="${q}" class="form-control"
+                           placeholder="Buscar por nombre o descripción...">
+                    <button type="submit" class="btn btn-outline-primary">Buscar</button>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Permisos</th>
+                            <th class="text-end">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${roles.isEmpty()}">
+                            <td colspan="4" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                No hay roles para mostrar
+                            </td>
+                        </tr>
+                        <tr th:each="r : ${roles}">
+                            <td>
+                                <span class="badge bg-warning text-dark fs-6" th:text="${r.name}"></span>
+                            </td>
+                            <td th:text="${r.description} ?: '—'"></td>
+                            <td>
+                                <span th:if="${r.permissions.isEmpty()}" class="text-muted small">Sin permisos</span>
+                                <span th:each="p : ${r.permissions}"
+                                      class="badge bg-light text-dark border me-1 mb-1" th:text="${p}"></span>
+                            </td>
+                            <td class="text-end">
+                                <a th:href="@{/roles/{id}/edit(id=${r.id})}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form th:action="@{/roles/{id}/delete(id=${r.id})}" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger js-confirm-delete"
+                                            data-confirm="¿Eliminar este rol?">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

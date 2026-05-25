@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Notificaciones', ~{::section})}">
+<body>
+<section>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h3 mb-1 fw-bold"><i class="bi bi-bell-fill me-2 text-warning"></i>Notificaciones</h1>
+            <p class="text-muted mb-0">Bitácora de tu actividad en la plataforma</p>
+        </div>
+        <form th:action="@{/notifications/mark-all-read}" method="post" th:if="${!notifications.isEmpty()}">
+            <button type="submit" class="btn btn-outline-primary">
+                <i class="bi bi-check2-all me-1"></i> Marcar todas como leídas
+            </button>
+        </form>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="list-group list-group-flush">
+            <div th:if="${notifications.isEmpty()}" class="text-center text-muted py-5">
+                <i class="bi bi-bell-slash fs-1 d-block mb-3"></i>
+                <p class="mb-0">No tienes notificaciones aún</p>
+            </div>
+
+            <div th:each="n : ${notifications}"
+                 class="list-group-item d-flex align-items-start"
+                 th:classappend="${!n.read} ? 'unread bg-light' : ''">
+                <!-- Ícono según tipo -->
+                <div class="me-3 mt-1">
+                    <span th:switch="${n.type.name()}">
+                        <i th:case="'SEGURIDAD'" class="bi bi-shield-lock-fill text-warning fs-4"></i>
+                        <i th:case="'POSTULACION'" class="bi bi-file-earmark-text-fill text-primary fs-4"></i>
+                        <i th:case="'MENSAJE'" class="bi bi-chat-dots-fill text-info fs-4"></i>
+                        <i th:case="'PAGO'" class="bi bi-cash-coin text-success fs-4"></i>
+                        <i th:case="'CALIFICACION'" class="bi bi-star-fill text-warning fs-4"></i>
+                        <i th:case="*" class="bi bi-bell-fill text-secondary fs-4"></i>
+                    </span>
+                </div>
+
+                <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h6 class="mb-1 fw-semibold" th:text="${n.title}"></h6>
+                        <small class="text-muted ms-3"
+                               th:text="${#temporals.format(n.sentAt, 'dd/MM/yyyy HH:mm')}"></small>
+                    </div>
+                    <p class="mb-1 text-muted" th:text="${n.message}"></p>
+                    <small>
+                        <span class="badge bg-secondary" th:text="${n.type}"></span>
+                        <span th:if="${!n.read}" class="badge bg-danger ms-1">No leída</span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

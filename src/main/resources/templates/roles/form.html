@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(${editing} ? 'Editar rol' : 'Nuevo rol', ~{::section})}">
+<body>
+<section>
+
+    <div class="mb-3">
+        <a th:href="@{/roles}" class="text-decoration-none">
+            <i class="bi bi-arrow-left me-1"></i> Volver a roles
+        </a>
+    </div>
+
+    <h1 class="h3 fw-bold mb-3" th:text="${editing} ? 'Editar rol' : 'Nuevo rol'">Nuevo rol</h1>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <form th:action="${editing} ? @{/roles/{id}(id=${roleId})} : @{/roles}"
+                  th:object="${roleRequest}" method="post">
+
+                <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
+                    <ul class="mb-0">
+                        <li th:each="err : ${#fields.globalErrors()}" th:text="${err}"></li>
+                    </ul>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nombre <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{name}" class="form-control" required placeholder="Ej: AUDITOR">
+                    <small class="text-muted">Se guardará en mayúsculas</small>
+                    <small class="text-danger d-block" th:errors="*{name}"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Descripción</label>
+                    <textarea th:field="*{description}" class="form-control" rows="3"
+                              placeholder="¿Qué hace este rol?"></textarea>
+                    <small class="text-danger d-block" th:errors="*{description}"></small>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>
+                        <span th:text="${editing} ? 'Guardar cambios' : 'Crear rol'">Crear</span>
+                    </button>
+                    <a th:href="@{/roles}" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

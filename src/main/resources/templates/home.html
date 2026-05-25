@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout('Inicio', ~{::section})}">
+<body>
+<section>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-1 fw-bold">
+                ¡Hola, <span th:text="${currentUser?.firstName} ?: 'Usuario'"></span>!
+            </h1>
+            <p class="text-muted mb-0">Bienvenido al panel de MicroInternships</p>
+        </div>
+        <span class="badge bg-warning text-dark fs-6" sec:authorize="hasRole('ADMIN')">
+            <i class="bi bi-shield-check me-1"></i> Administrador
+        </span>
+        <span class="badge bg-info text-white fs-6" sec:authorize="hasRole('STUDENT') and !hasRole('ADMIN')">
+            <i class="bi bi-mortarboard me-1"></i> Estudiante
+        </span>
+        <span class="badge bg-success text-white fs-6" sec:authorize="hasRole('PUBLISHER') and !hasRole('ADMIN')">
+            <i class="bi bi-briefcase me-1"></i> Publicador
+        </span>
+    </div>
+
+    <div class="row g-3" sec:authorize="hasRole('ADMIN')">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Total usuarios</p>
+                            <h2 class="fw-bold mb-0" th:text="${totalUsers}">0</h2>
+                        </div>
+                        <div class="bg-primary text-white rounded p-2">
+                            <i class="bi bi-people-fill fs-4"></i>
+                        </div>
+                    </div>
+                    <a th:href="@{/users}" class="btn btn-sm btn-link p-0 mt-2">Ver todos →</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted small mb-1">Gestión de roles</p>
+                    <h6 class="fw-bold mb-2">Roles y permisos</h6>
+                    <a th:href="@{/roles}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-shield-lock me-1"></i> Administrar roles
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted small mb-1">API REST</p>
+                    <h6 class="fw-bold mb-2">Documentación interactiva</h6>
+                    <a href="/swagger-ui.html" class="btn btn-sm btn-outline-success" target="_blank">
+                        <i class="bi bi-file-earmark-code me-1"></i> Swagger UI
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">
+                        <i class="bi bi-rocket-takeoff text-warning me-2"></i>
+                        Sobre esta aplicación
+                    </h5>
+                    <p class="text-muted">
+                        <strong>MicroInternships</strong> es una plataforma de micro pasantías que conecta
+                        estudiantes universitarios con publicadores (empresas y personas) que necesitan
+                        trabajos cortos remunerados.
+                    </p>
+                    <p class="text-muted mb-0">
+                        El proyecto está construido con <strong>arquitectura limpia / hexagonal</strong>,
+                        Spring Boot 3, Spring Security, JPA y Thymeleaf, y es entregable
+                        de la asignatura <em>Programación Web</em> · UDES 2026.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">
+                        <i class="bi bi-bell text-warning me-2"></i> Notificaciones
+                    </h6>
+                    <p class="text-muted small mb-2">
+                        Tienes <strong th:text="${unreadNotifications}">0</strong> notificación(es) sin leer.
+                    </p>
+                    <a th:href="@{/notifications}" class="btn btn-sm btn-outline-secondary w-100">
+                        <i class="bi bi-eye me-1"></i> Ver actividad
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>
