@@ -92,8 +92,10 @@ public class SecurityConfig {
                                 new AntPathRequestMatcher("/actuator/info")
                         ).permitAll()
                         .requestMatchers(new AntPathRequestMatcher("/users/**"),
-                                         new AntPathRequestMatcher("/roles/**")).hasRole("ADMIN")
+                 new AntPathRequestMatcher("/roles/**"),
+                 new AntPathRequestMatcher("/admin/**")).hasRole("ADMIN")
                         .anyRequest().authenticated()
+
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
